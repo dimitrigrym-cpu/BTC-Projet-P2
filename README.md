@@ -1,72 +1,26 @@
-# Analyse des bactéries vivantes (site fécal, caecal et iléal)
-
-Programme Python qui lit un fichier CSV de données expérimentales, trie les mesures, produit trois graphiques (site fécal, caecal et iléal) et exporte les données triées dans des fichiers CSV.
+# Read me
 
 **Auteurs :** Loyau, Grymonprez
 
 ---
 
-## Sommaire
+## I) Contexte général et prérequis
 
-1. [Fonctionnalités](#fonctionnalités)
-2. [Prérequis](#prérequis)
-3. [Organisation des fichiers](#organisation-des-fichiers)
-4. [Format du fichier CSV attendu](#format-du-fichier-csv-attendu)
-5. [Utilisation](#utilisation)
-6. [Fonctionnement du programme](#fonctionnement-du-programme)
-7. [Fichiers produits](#fichiers-produits)
-8. [Limites connues](#limites-connues)
+Notre programme (`Projet_Loyau_Grymonprez.py`) a pour but de lire le fichier CSV recueillant les données de l'expérience, de les trier, et d'en tirer trois schémas : un pour le site fécal, un pour le site caecal et un pour le site iléal. Il en sortira ainsi les trois schémas au format PNG et trois fichiers CSV contenant les données de l'expérience qui ont été triées.
 
----
-
-## Fonctionnalités
-
-- Lecture ligne par ligne d'un fichier CSV (les lignes vides sont ignorées).
-- Conversion du nombre de bactéries vivantes en `log10`.
-- Séparation des données selon le traitement : **Antibiotic** et **Placebo**.
-- **Site fécal (colon)** : calcul de la moyenne, du minimum et du maximum pour chaque jour de l'expérience. Le nombre de jours n'est pas fixé dans le code : il est déduit des données, donc l'expérience peut durer 5, 14 ou 60 jours sans modification.
-- **Sites caecal et iléal** : récupération des valeurs au jour 0.
-- Production de trois graphiques au format PNG.
-- Production de trois fichiers CSV contenant les données triées.
-
----
-
-## Prérequis
-
-- Python 3
-- La bibliothèque [matplotlib](https://matplotlib.org/) :
-
-```bash
-pip install matplotlib
-```
-
-Les modules `math` et `random` font partie de la bibliothèque standard de Python et n'ont pas besoin d'être installés.
-
-Le programme peut être lancé depuis n'importe quel environnement Python (Spyder, terminal, etc.).
-
----
-
-## Organisation des fichiers
-
-Le fichier est ouvert avec un **chemin relatif** : les éléments suivants doivent donc se trouver **dans le même dossier**, sinon le programme ne fonctionnera pas.
+Concernant les prérequis pour l'exécution du code, nous en avons plusieurs : un environnement d'exploitation Python (par exemple Spyder) avec la bibliothèque `matplotlib` installée (`pip install matplotlib`), ainsi que la création d'un dossier contenant :
 
 ```
 mon_projet/
-├── Projet_Loyau_Grymonprez.py   # le programme
-├── donnees.csv                  # votre fichier de données
-├── images/                      # dossier (vide) qui recevra les 3 graphiques
-└── output/                      # dossier (vide) qui recevra les 3 CSV triés
+├── Projet_Loyau_Grymonprez.py   # notre programme
+├── donnees.csv                  # le fichier CSV des données à trier
+├── images/                      # recueillera les trois graphiques créés
+└── output/                      # recueillera les données triées (fichiers CSV créés)
 ```
 
-> **Important :** les dossiers `images` et `output` doivent être créés **à la main** avant l'exécution. Le programme ne les crée pas.
+Si ces quatre éléments (le fichier CSV, le programme et les deux dossiers `output` et `images`) ne sont pas dans le même dossier, notre code ne fonctionnera pas, car nous avons décidé d'ouvrir notre fichier en chemin relatif.
 
----
-
-## Format du fichier CSV attendu
-
-- Séparateur : point-virgule (`;`)
-- La première ligne est un en-tête (elle est ignorée).
-- L'ordre des colonnes est imposé. Le programme utilise les colonnes suivantes (la numérotation commence à 0) :
+Le fichier CSV doit utiliser le point-virgule (`;`) comme séparateur. Sa première ligne est un en-tête, elle est donc ignorée par le programme. Les colonnes utilisées sont les suivantes (la numérotation commence à 0) :
 
 | Colonne | Contenu                            | Exemple                    |
 |:-------:|------------------------------------|----------------------------|
@@ -76,57 +30,17 @@ mon_projet/
 | 8       | Site de prélèvement                | `colon`, `caecum`, `ileum` |
 | 9       | Nombre de bactéries vivantes par g | `1250000`                  |
 
-Les noms de traitements (`Antibiotic`, `Placebo`) doivent être écrits exactement ainsi. Les noms de sites ne sont pas sensibles à la casse.
-
 ---
 
-## Utilisation
+## II) Exécution du code
 
-1. Placez le fichier CSV, le programme et les dossiers `images` et `output` dans le même dossier.
-2. Lancez le programme :
-   - **Spyder** : ouvrez le fichier et appuyez sur **F5**.
-   - **Terminal** : `python Projet_Loyau_Grymonprez.py`
-3. La console demande le nom du fichier à trier. Saisissez le **nom exact, extension comprise** :
+Pour lancer notre programme, si l'exécution se fait sur Spyder, il faut appuyer sur F5 (dans un terminal : `python Projet_Loyau_Grymonprez.py`). La console affichera une demande à l'utilisateur : il faudra entrer le nom du fichier à trier. Nous avons eu l'idée de mettre le nom du fichier dans un `input`. En effet, cela permet à l'expérimentateur, dans le cadre de la même expérience et uniquement avec les mêmes données observées, de fournir les mêmes graphiques et le même tri de fichier. Cela permet ainsi le même tri de données pour de possibles mesures supplémentaires, en ajoutant juste le fichier CSV dans le dossier dans lequel se trouve notre code. Il faut cependant faire attention en rentrant le nom du fichier : il faut impérativement mettre le nom exact du fichier, sans oublier le « .csv ».
 
-   ```
-   entrez votre nom de fichier en mettant le .csv
-   donnees.csv
-   ```
+Le programme est découpé en plusieurs fonctions : `lire_fichier` (lecture et tri des données), `recuperer_jours` et `calculer_stats` (calculs), `tracer_fecal` et `tracer_organe` (graphiques), `ecrire_csv_fecal` et `ecrire_csv_organe` (fichiers de sortie), le tout étant enchaîné par la fonction `lancer_analyse`.
 
-4. Les graphiques s'affichent à l'écran et les fichiers sont enregistrés dans `images/` et `output/`.
+Le programme lit ensuite ligne par ligne le fichier CSV, en sautant les lignes vides. Nous convertissons par la suite le nombre de bactéries en log10. Pour le colon, nous séparons les groupes en fonction du traitement et nous prenons chaque valeur en fonction des jours, puis pour chaque jour nous calculons les maximums, les minimums et les moyennes de chaque groupe. Les jours ne sont pas écrits en dur dans le code : ils sont déduits des données, ce qui permet de traiter une expérience dont la durée est quelconque. Pour le caecum et l'iléon, nous récupérons les valeurs au jour 0. Nous traçons ensuite les différents graphiques (une courbe des moyennes avec une zone minimum/maximum pour le site fécal, et des boîtes à moustaches avec les points individuels pour le caecum et l'iléon) et enfin nous formons les fichiers de sortie des données triées.
 
-**Pourquoi demander le nom du fichier ?** Cela permet à l'expérimentateur de reproduire exactement les mêmes graphiques et le même tri sur de nouvelles mesures de la même expérience : il suffit d'ajouter le nouveau CSV dans le dossier.
-
----
-
-## Fonctionnement du programme
-
-1. **Lecture** : le fichier est parcouru ligne par ligne. Chaque ligne est découpée selon le séparateur `;` et les espaces inutiles sont supprimés.
-2. **Conversion** : le nombre de bactéries est converti en `log10`. Seules les valeurs strictement positives sont conservées, afin d'éviter une erreur de domaine mathématique.
-3. **Tri par site** :
-   - `colon` : toutes les mesures sont conservées, séparées par traitement.
-   - `caecum` et `ileum` : seules les mesures du jour 0 sont conservées.
-4. **Calculs (colon)** : pour chaque jour et chaque groupe, calcul de la moyenne, du minimum et du maximum.
-5. **Graphiques** :
-   - Fécal : courbe des moyennes avec zone min/max, un groupe par couleur (rouge = Antibiotic, bleu = Placebo).
-   - Caecal et iléal : boîtes à moustaches avec les points individuels (un point par souris).
-6. **Export** : écriture des trois fichiers CSV triés.
-
----
-
-## Fichiers produits
-
-Six fichiers sont générés à chaque exécution.
-
-**Dossier `images/`**
-
-| Fichier     | Contenu                                      |
-|-------------|----------------------------------------------|
-| `fecal.png` | Bactéries vivantes fécales au cours du temps |
-| `cecal.png` | Bactéries vivantes caecales (jour 0)         |
-| `ileal.png` | Bactéries vivantes iléales (jour 0)          |
-
-**Dossier `output/`**
+Au total, nous produisons six fichiers. Dans le dossier `output`, nous avons trois fichiers CSV, qui sont les tris de données :
 
 | Fichier              | Colonnes                                                   |
 |----------------------|------------------------------------------------------------|
@@ -134,15 +48,20 @@ Six fichiers sont générés à chaque exécution.
 | `cecal_filtered.csv` | `treatment;counts_live_bacteria`                           |
 | `ileal_filtered.csv` | `treatment;counts_live_bacteria`                           |
 
-> **Attention :** ces fichiers sont **écrasés à chaque lancement**. Pour conserver les résultats d'une analyse avant d'en lancer une autre, copiez les graphiques et les CSV ailleurs sur votre ordinateur.
+Dans le second dossier, `images`, nous retrouvons les trois graphiques au format PNG : `fecal.png`, `cecal.png` et `ileal.png`.
+
+Cependant, à chaque lancement, ces fichiers sont écrasés. Ainsi, si l'on veut conserver ces données, puis changer le fichier que l'on souhaite trier, il faut sauvegarder chacun des graphiques et des CSV produits dans un autre endroit de l'ordinateur.
 
 ---
 
-## Limites connues
+## III) Limitation fonctionnelle
 
-- **Dépendance à l'utilisateur** : le nom du fichier doit être saisi sans erreur. Le contenu du CSV doit aussi être cohérent (par exemple, du texte à la place d'une valeur numérique provoque une erreur). Le programme a été conçu en supposant que l'utilisateur ne commet pas d'erreur.
-- **Ordre des colonnes fixe** : changer l'ordre des colonnes du CSV empêche le programme de fonctionner.
-- **Noms de groupes fixes** : les noms `Placebo` et `Antibiotic` sont écrits dans le code. Les renommer ou ajouter un groupe nécessite de modifier le programme.
-- **Dossiers de sortie** : `images` et `output` doivent être créés manuellement.
-- **Points aléatoires** : sur les graphiques caecal et iléal, la position horizontale des points (un par souris) est tirée au hasard avec `random`. Deux exécutions ne donnent donc jamais exactement la même figure. Cela ne modifie pas les valeurs, seulement l'étalement horizontal des points.
-- **Valeurs nulles ou négatives** : les mesures dont la valeur est inférieure ou égale à 0 sont ignorées. Elles ne sont ni tracées ni écrites dans les CSV de sortie.
+Premièrement, le code est dépendant de l'utilisateur. En effet, lorsque celui-ci entre le nom du fichier, il ne doit commettre aucune erreur, sinon notre programme ne fonctionnera pas. De plus, il faut que le contenu du fichier CSV initial soit cohérent. En effet, par exemple, si une ligne contient une chaîne de caractères au lieu d'une valeur numérique, le code ne fonctionnera pas. Toutefois, ces possibles erreurs ont été mises de côté suite à l'hypothèse faite durant ce projet que l'utilisateur ne fera pas d'erreur.
+
+Aussi, le programme repose sur le fait que les colonnes sont dans un certain ordre. Il ne fonctionnera pas si l'expérimentateur souhaite changer l'ordre des colonnes pour x ou y raison. Dans la même idée, nous sélectionnons précisément les noms « Placebo » et « Antibiotic ». Ainsi, si jamais l'utilisateur souhaite changer le nom des données, alors le programme ne fonctionnera pas non plus. S'il veut également rajouter un groupe, il faudra modifier le programme.
+
+De plus, nous ne sommes pas arrivés à faire en sorte de créer les deux dossiers de sortie des fichiers à travers notre programme. L'utilisateur est forcé de les créer à la main.
+
+Concernant les diagrammes, ceux de l'iléon et du caecum font apparaître la fonction `random` pour placer les points (chacun représentant une souris). Cela implique donc que nous n'aurons jamais exactement les mêmes graphiques. Ce n'est cependant pas très important, étant donné que ce n'est pas la donnée principale du graphique.
+
+Enfin, concernant les logarithmes décimaux, nous avons fait en sorte de ne conserver que les valeurs strictement supérieures à 0 avant de les convertir en log10, afin d'éviter des erreurs de domaine mathématique. Les mesures égales à 0 ne sont donc ni tracées, ni écrites dans les fichiers CSV de sortie.
