@@ -10,21 +10,9 @@ Notre programme a pour but de lire le fichier CSV recueillant les données de l'
 
 Concernant les prérequis pour l'exécution du code, nous en avons plusieurs : un environnement d'exploitation Python (par exemple Spyder) avec la bibliothèque `matplotlib` installée (`pip install matplotlib`), ainsi que la création d'un dossier contenant :
 
-```
 
 Si ces quatre éléments (le fichier CSV, le programme et les deux dossiers `output` et `images`) ne sont pas dans le même dossier, notre code ne fonctionnera pas, car nous avons décidé d'ouvrir notre fichier en chemin relatif.
-
 Le fichier CSV doit utiliser le point-virgule (`;`) comme séparateur. Sa première ligne est un en-tête, elle est donc ignorée par le programme. Les colonnes utilisées sont les suivantes (la numérotation commence à 0) :
-
-| Colonne | Contenu                            | Exemple                    |
-|:-------:|------------------------------------|----------------------------|
-| 1       | Identifiant de la souris           | `M1`                       |
-| 2       | Traitement                         | `Antibiotic` / `Placebo`   |
-| 5       | Jour de l'expérience (entier)      | `3`                        |
-| 8       | Site de prélèvement                | `colon`, `caecum`, `ileum` |
-| 9       | Nombre de bactéries vivantes par g | `1250000`                  |
-
----
 
 Vous trouverez dans le github : le read me; le code seul; ainsi qu'un fichier contenant : le code, le csv data_real et les dossiers output et images (ainsi que les résultats que nous avons eu avec).
 
