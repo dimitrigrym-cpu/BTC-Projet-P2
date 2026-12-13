@@ -8,7 +8,7 @@
 
 Notre programme a pour but de lire le fichier CSV recueillant les données de l'expérience, de les trier, et d'en tirer trois schémas : un pour le site fécal, un pour le site caecal et un pour le site iléal. Il en sortira ainsi les trois schémas au format PNG et trois fichiers CSV contenant les données de l'expérience qui ont été triées.
 
-Concernant les prérequis pour l'exécution du code, nous en avons plusieurs : un environnement d'exploitation Python (par exemple Spyder) avec la bibliothèque `matplotlib` installée (`pip install matplotlib`), ainsi que la création d'un dossier contenant :
+Concernant les prérequis pour l'exécution du code, nous en avons plusieurs : un environnement d'exploitation Python (par exemple Spyder) avec la bibliothèque `matplotlib` installée (`pip install matplotlib`), ainsi que la création d'un dossier contenant : le code, le csv (data_real.csv), le dossier output et le dossier images.
 
 
 Si ces quatre éléments (le fichier CSV, le programme et les deux dossiers `output` et `images`) ne sont pas dans le même dossier, notre code ne fonctionnera pas, car nous avons décidé d'ouvrir notre fichier en chemin relatif.
