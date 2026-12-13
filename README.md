@@ -32,6 +32,8 @@ Le fichier CSV doit utiliser le point-virgule (`;`) comme séparateur. Sa premi�
 
 ---
 
+Vous trouverez dans le github : le read me; le code seul; ainsi qu'un fichier contenant : le code, le csv data_real et les dossiers output et images (ainsi que les résultats que nous avons eu avec).
+
 ## II) Exécution du code
 
 Pour lancer notre programme, si l'exécution se fait sur Spyder, il faut appuyer sur F5 (dans un terminal : `python Projet_Loyau_Grymonprez.py`). La console affichera une demande à l'utilisateur : il faudra entrer le nom du fichier à trier. Nous avons eu l'idée de mettre le nom du fichier dans un `input`. En effet, cela permet à l'expérimentateur, dans le cadre de la même expérience et uniquement avec les mêmes données observées, de fournir les mêmes graphiques et le même tri de fichier. Cela permet ainsi le même tri de données pour de possibles mesures supplémentaires, en ajoutant juste le fichier CSV dans le dossier dans lequel se trouve notre code. Il faut cependant faire attention en rentrant le nom du fichier : il faut impérativement mettre le nom exact du fichier, sans oublier le « .csv ».
